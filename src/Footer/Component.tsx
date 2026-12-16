@@ -1,4 +1,5 @@
 import { getCachedGlobal } from '@/utilities/getGlobals'
+import { cookies } from 'next/headers'
 import Link from 'next/link'
 import React from 'react'
 
@@ -7,12 +8,14 @@ import type { Footer } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import { Logo } from '@/components/Logo/Logo'
+import { ManageCookiesButton } from '@/components/CookieBanner/ManageCookiesButton'
 
 export async function Footer() {
   const footerData: Footer = await getCachedGlobal('footer', 1)()
 
   const navItems = footerData?.navItems || []
   const socialLinks = footerData?.socialLinks || []
+  const lang = (await cookies()).get('lang')?.value === 'en' ? 'en' : 'es'
 
   return (
     <footer className="mt-auto border-t border-white/5 bg-black text-white">
@@ -64,6 +67,10 @@ export async function Footer() {
                   />
                 )
               })}
+              <ManageCookiesButton
+                className="uppercase tracking-[0.3em] transition-colors hover:text-white"
+                label={lang === 'en' ? 'Manage cookies' : 'Gestionar cookies'}
+              />
             </nav>
             {socialLinks.length > 0 && (
               <div className="flex gap-3 text-xs uppercase tracking-[0.3em] text-white/50">

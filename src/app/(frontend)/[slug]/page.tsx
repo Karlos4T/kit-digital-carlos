@@ -27,7 +27,8 @@ export async function generateStaticParams() {
 
   const params = pages.docs
     ?.filter((doc) => {
-      return doc.slug !== 'home'
+      // cookie-policy tiene ruta propia en código (app/(frontend)/cookie-policy)
+      return doc.slug !== 'home' && doc.slug !== 'cookie-policy'
     })
     .map(({ slug }) => {
       return { slug }

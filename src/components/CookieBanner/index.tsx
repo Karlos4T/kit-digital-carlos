@@ -7,12 +7,19 @@ import { Button } from '@/components/ui/button'
 
 const storageKey = 'cookie-consent'
 
+/** Evento global que reabre el banner (enlace «Gestionar cookies» del pie). */
+export const OPEN_COOKIE_BANNER_EVENT = 'open-cookie-banner'
+
 export const CookieBanner: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
     const existing = window.localStorage.getItem(storageKey)
     if (!existing) setIsVisible(true)
+
+    const open = () => setIsVisible(true)
+    window.addEventListener(OPEN_COOKIE_BANNER_EVENT, open)
+    return () => window.removeEventListener(OPEN_COOKIE_BANNER_EVENT, open)
   }, [])
 
   const setConsent = (value: 'accepted' | 'declined') => {
@@ -29,9 +36,10 @@ export const CookieBanner: React.FC = () => {
         <div>
           <p className="text-sm font-semibold text-white">Usamos cookies</p>
           <p className="mt-1 text-xs text-white/70">
-            Utilizamos cookies para mejorar la experiencia y analizar el uso del sitio.{' '}
+            Utilizamos cookies técnicas propias para garantizar el correcto funcionamiento del
+            sitio y recordar tus preferencias de navegación.{' '}
             <Link className="text-white underline underline-offset-4" href="/cookie-policy">
-              Ver politica de cookies
+              Ver política de cookies
             </Link>
             .
           </p>

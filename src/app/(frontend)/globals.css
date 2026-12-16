@@ -152,3 +152,38 @@ html[data-theme='light'] {
     transform: translateY(0);
   }
 }
+
+/* Política de cookies (HTML legal fijo en /cookie-policy) */
+.politica-cookies-lssi {
+  @apply text-sm leading-relaxed text-white/70;
+}
+.politica-cookies-lssi h1 {
+  @apply text-4xl font-semibold tracking-tight text-white md:text-5xl;
+}
+.politica-cookies-lssi h2 {
+  @apply mt-12 text-2xl font-semibold text-white md:text-3xl;
+}
+.politica-cookies-lssi p,
+.politica-cookies-lssi ul,
+.politica-cookies-lssi table {
+  @apply mt-4;
+}
+.politica-cookies-lssi ul {
+  @apply list-disc space-y-2 pl-5;
+}
+.politica-cookies-lssi strong {
+  @apply font-semibold text-white;
+}
+.politica-cookies-lssi a {
+  @apply text-white underline underline-offset-4;
+}
+.politica-cookies-lssi code {
+  @apply break-all font-mono text-white;
+}
+.politica-cookies-lssi th,
+.politica-cookies-lssi td {
+  @apply break-words border border-white/15 p-2 text-left align-top;
+}
+.politica-cookies-lssi th {
+  @apply bg-white/5 font-semibold text-white;
+}
