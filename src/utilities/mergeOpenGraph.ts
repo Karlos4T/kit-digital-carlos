@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
 import { getServerSideURL } from './getURL'
 
+export const DEFAULT_DESCRIPTION =
+  'Carlos García, desarrollador web y de apps. Convierto ideas en productos digitales reales: webs, aplicaciones móviles y soluciones a medida.'
+
 const defaultOpenGraph: Metadata['openGraph'] = {
   type: 'website',
-  description: 'Carlos García Desarrollador',
+  description: DEFAULT_DESCRIPTION,
   images: [
     {
       url: `${getServerSideURL()}/website-template-OG.webp`,
